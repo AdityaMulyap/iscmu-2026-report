@@ -24,12 +24,13 @@
 
   /* Bar */
   #vw-bar { position: fixed; left: 0; right: 0; bottom: 0; height: 56px; display: flex; align-items: center; justify-content: center; gap: 8px; background: #1B0809; color: #F8E7E2 }
-  #vw-bar button { font: inherit; color: inherit; background: #3A1213; border: 1px solid #5A2A2B; border-radius: 8px; height: 44px; min-width: 44px; padding: 0 14px; cursor: pointer }
+  #vw-bar button { font: inherit; color: inherit; background: #3A1213; border: 1px solid #5A2A2B; border-radius: 8px; height: 44px; min-width: 44px; padding: 0 14px; cursor: pointer; white-space: nowrap }
   #vw-bar button:hover { background: #56191B }
   #vw-bar button:focus-visible { outline: 2px solid #F2C14E; outline-offset: 2px }
   #vw-count { min-width: 64px; text-align: center; font-variant-numeric: tabular-nums }
   #vw-stamp { position: absolute; right: 16px; color: #C9A7A0; font-size: 13px }
   @media (max-width: 760px) { #vw-stamp { display: none } }
+  @media (max-width: 479.98px) { #vw-full { display: none } }
   :fullscreen #vw-bar { display: none }
   :fullscreen #vw-deck { bottom: 0 }
 
@@ -73,7 +74,7 @@
 <button id="vw-next" aria-label="Next slide">&#8594;</button>
 <button id="vw-all">All slides</button>
 <button id="vw-full">Full screen</button>
-<span id="vw-stamp">Updated 4 Dec 2026, 16:32</span>
+<span id="vw-stamp">Updated 4 Dec 2026, 16:34</span>
 </nav>
 <script>
 (function () {
@@ -126,6 +127,10 @@
   });
   var start = slides.findIndex(function (s) { return '#' + s.id === location.hash; });
   go(start < 0 ? 0 : start);
+  addEventListener('hashchange', function () {
+    var k = slides.findIndex(function (s) { return '#' + s.id === location.hash; });
+    if (k >= 0 && k !== i) go(k);
+  });
 })();
 </script>
 </body>
