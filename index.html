@@ -10,16 +10,18 @@
 <link rel="stylesheet" href="project/deck.css">
 <style>
   /* Viewer: one 1920 x 1080 slide at a time, scaled to the window. Print gives one slide per page. */
+  /* The slide is shrunk with scale, not zoom: on an iPad the browser enlarges small zoomed text and it runs out of the slide. */
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
   * { margin: 0 }
   html, body { height: 100%; background: #2A0E0F }
   body { font: 32px/1.2 sans-serif; overflow: hidden }
   #vw-deck { position: fixed; left: 0; top: 0; right: 0; bottom: 56px; display: flex; align-items: center; justify-content: center }
-  #vw-deck > section { width: 1920px; height: 1080px; flex: none; overflow: hidden; box-sizing: border-box; position: relative; isolation: isolate; zoom: var(--z, 1) }
+  #vw-deck > section { width: 1920px; height: 1080px; flex: none; overflow: hidden; box-sizing: border-box; position: relative; isolation: isolate; scale: var(--z, 1) }
   #vw-deck > section > .bg { z-index: -1 }
   #vw-deck > section > .land { z-index: -1 }
   body:not(.grid) #vw-deck > section:not(.on) { display: none }
   /* Slide changes follow each slide's data-transition (how it leaves): fade or push. */
-  #vw-deck { overflow: hidden }
+  #vw-deck { overflow: hidden; overflow: clip }  /* clip: the address hash must not scroll the slide inside its frame */
   body:not(.grid) #vw-deck > section.on { z-index: 1; animation: vw-in .8s ease-out both }
   body:not(.grid) #vw-deck > section.leave { display: flex; position: absolute; z-index: 0; left: 50%; top: 50%; margin: -540px 0 0 -960px; pointer-events: none }
   body:not(.grid) #vw-deck > section.on.push-next { animation: vw-from-right 1s cubic-bezier(.65,0,.35,1) both }
@@ -37,7 +39,8 @@
   /* All slides */
   body.grid { overflow: auto }
   body.grid #vw-deck { position: static; display: grid; grid-template-columns: repeat(var(--cols, 4), max-content); gap: 16px; padding: 24px 24px 88px; justify-content: center }
-  body.grid #vw-deck > section { zoom: var(--t, .2); cursor: pointer }
+  /* Thumbnails are shrunk with scale too. The negative margins take back the room the full-size box would keep. */
+  body.grid #vw-deck > section { scale: var(--t, .2); margin: calc(-540px * (1 - var(--t, .2))) calc(-960px * (1 - var(--t, .2))); cursor: pointer }
   body.grid #vw-deck > section.on { outline: 24px solid #F2C14E }
 
   /* Bar */
@@ -57,7 +60,7 @@
     html, body { height: auto; background: #fff; overflow: visible }
     #vw-bar { display: none }
     #vw-deck, body.grid #vw-deck { position: static; display: block; padding: 0 }
-    #vw-deck > section, body:not(.grid) #vw-deck > section:not(.on), body.grid #vw-deck > section { display: flex; zoom: 1; break-after: page; animation: none; outline: none }
+    #vw-deck > section, body:not(.grid) #vw-deck > section:not(.on), body.grid #vw-deck > section { display: flex; scale: none; margin: 0; break-after: page; animation: none; outline: none }
   }
   @media (prefers-reduced-motion: reduce) { #vw-deck > section.on, #vw-deck > section * { animation: none !important } }
 </style>
@@ -389,7 +392,7 @@
 <button id="vw-next" aria-label="Next slide">&#8594;</button>
 <button id="vw-all">All slides</button>
 <button id="vw-full">Full screen</button>
-<span id="vw-stamp">Updated 4 Dec 2026, 20:58</span>
+<span id="vw-stamp">Updated 4 Dec 2026, 21:09</span>
 </nav>
 <script>
 (function () {
@@ -399,6 +402,7 @@
   function fit() {
     var h = innerHeight - (document.fullscreenElement ? 0 : 56);
     root.style.setProperty('--z', Math.min(innerWidth / 1920, h / 1080));
+    var deck = document.getElementById('vw-deck'); deck.scrollTop = deck.scrollLeft = 0;
     var cols = Math.max(1, Math.min(5, Math.floor((innerWidth - 32) / 336)));
     root.style.setProperty('--cols', cols);
     root.style.setProperty('--t', (innerWidth - 48 - 16 * (cols - 1)) / cols / 1920);
@@ -456,13 +460,14 @@
     if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1));
   });
   addEventListener('resize', fit);
+  document.getElementById('vw-deck').addEventListener('scroll', function () { if (this.scrollTop || this.scrollLeft) this.scrollTop = this.scrollLeft = 0; });
   document.addEventListener('fullscreenchange', fit);
   fit();
   var start = slides.findIndex(function (s) { return '#' + s.id === location.hash; });
   go(start < 0 ? 0 : start);
 
   /* When a newer build is published, an open page loads it. */
-  var mine = '1796435892-0275|4 Dec 2026, 20:58';
+  var mine = '1796435892-0275|4 Dec 2026, 21:09';
   setInterval(function () {
     fetch('version.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) {
       if (v.artifact + '|' + v.built !== mine) location.reload();
