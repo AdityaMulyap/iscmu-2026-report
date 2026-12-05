@@ -105,6 +105,12 @@ p { font-size:28px; line-height:1.4; }
 .elect-logo { width:236px; height:236px; object-fit:contain; margin-bottom:10px; }
 .big { font-size:132px; color:#8C2A2B; margin-top:6px; }
 .pano { position:absolute; left:0; top:560px; width:1920px; height:520px; animation:up 1.4s cubic-bezier(.2,.75,.25,1) .2s both; }
+.run.tight { gap:14px; margin-top:36px; }
+.cn { flex:1; box-sizing:border-box; font-size:31px; line-height:1.35; color:#2B2220; padding:20px 32px; }
+.run.roomy { margin-top:44px; }
+.run.roomy .cn { font-size:38px; padding:28px 40px; }
+.cn.big2 { font-size:56px; line-height:1.3; padding:56px 64px; }
+.sub { margin:12px 0 2px; padding-left:34px; display:grid; grid-template-columns:1fr 1fr; gap:6px 48px; font-size:29px; color:#5A4A45; }
 .rd { flex:1; box-sizing:border-box; font-size:36px; line-height:1.3; color:#2B2220; padding:24px 32px; display:flex; align-items:center; }
 
 /* Board, lessons, recommendations */
