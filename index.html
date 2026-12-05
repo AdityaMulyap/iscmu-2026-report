@@ -50,7 +50,14 @@
   #vw-bar button:focus-visible { outline: 2px solid #F2C14E; outline-offset: 2px }
   #vw-count { min-width: 76px; text-align: center; font-variant-numeric: tabular-nums }
   #vw-stamp { position: absolute; right: 16px; color: #C9A7A0; font-size: 13px }
-  @media (max-width: 760px) { #vw-stamp { display: none } }
+  /* The way back to the ISCMU website, where the link to this report is. */
+  #vw-home { position: absolute; left: 16px; display: flex; align-items: center; height: 44px; padding: 0 14px; font: inherit; color: inherit; text-decoration: none; background: #3A1213; border: 1px solid #5A2A2B; border-radius: 8px; white-space: nowrap }
+  #vw-home:hover { background: #56191B }
+  #vw-home:focus-visible { outline: 2px solid #F2C14E; outline-offset: 2px }
+  #vw-home .s { display: none }
+  @media (max-width: 899.98px) { #vw-home { position: static; margin-right: 8px } #vw-home .l { display: none } #vw-home .s { display: inline } }
+  @media (max-width: 479.98px) { #vw-bar { gap: 6px } #vw-bar button, #vw-home { padding: 0 10px } #vw-home { margin-right: 2px } #vw-count { min-width: 56px } }
+  @media (max-width: 899.98px) { #vw-stamp { display: none } }
   @media (max-width: 479.98px) { #vw-full { display: none } }
   :fullscreen #vw-bar { display: none }
   :fullscreen #vw-deck { bottom: 0 }
@@ -107,9 +114,9 @@
 <h2>ISCMU 2026 Board</h2>
 </div>
 <div class="people">
-<div class="group"><p class="k">President</p><div class="group-row"><div class="person card d1"><img class="person-img" src="assets/board_aditya.jpg?v=7b78a002" alt="Portrait of Aditya Pratama"><h3 class="person-n">Aditya Pratama</h3></div></div></div>
-<div class="group"><p class="k">General Affair</p><div class="group-row"><div class="person card d2"><img class="person-img" src="assets/board_dyah.jpg?v=99922b02" alt="Portrait of Dyah Putri"><h3 class="person-n">Dyah Putri</h3></div><div class="person card d3"><img class="person-img" src="assets/board_maulina.jpg?v=69918440" alt="Portrait of Maulina Ghoniya"><h3 class="person-n">Maulina Ghoniya</h3></div></div></div>
-<div class="group"><p class="k">External</p><div class="group-row"><div class="person card d4"><img class="person-img" src="assets/board_nindy.jpg?v=d3f704eb" alt="Portrait of Nindy Aditya"><h3 class="person-n">Nindy Aditya</h3></div><div class="person card d5"><img class="person-img" src="assets/board_adrian.jpg?v=054adf52" alt="Portrait of Adrian Pratama"><h3 class="person-n">Adrian Pratama</h3></div><div class="person card d6"><img class="person-img" src="assets/board_reza.jpg?v=fe839a5c" alt="Portrait of Reza Qorib"><h3 class="person-n">Reza Qorib</h3></div></div></div>
+<div class="group"><p class="k">President</p><div class="group-row"><div class="person card d1"><img class="person-img" src="assets/board_aditya.jpg?v=c41a2d89" alt="Portrait of Aditya Pratama"><h3 class="person-n">Aditya Pratama</h3></div></div></div>
+<div class="group"><p class="k">General Affair</p><div class="group-row"><div class="person card d2"><img class="person-img" src="assets/board_dyah.jpg?v=354f61e5" alt="Portrait of Dyah Putri"><h3 class="person-n">Dyah Putri</h3></div><div class="person card d3"><img class="person-img" src="assets/board_maulina.jpg?v=ea531a86" alt="Portrait of Maulina Ghoniya"><h3 class="person-n">Maulina Ghoniya</h3></div></div></div>
+<div class="group"><p class="k">External</p><div class="group-row"><div class="person card d4"><img class="person-img" src="assets/board_nindy.jpg?v=96e097fe" alt="Portrait of Nindy Aditya"><h3 class="person-n">Nindy Aditya</h3></div><div class="person card d5"><img class="person-img" src="assets/board_adrian.jpg?v=e49d1702" alt="Portrait of Adrian Pratama"><h3 class="person-n">Adrian Pratama</h3></div><div class="person card d6"><img class="person-img" src="assets/board_reza.jpg?v=d749be1b" alt="Portrait of Reza Qorib"><h3 class="person-n">Reza Qorib</h3></div></div></div>
 </div>
 </section>
 <section id="timeline" data-transition="push">
@@ -352,7 +359,7 @@
 <div class="cards">
 <div class="panel in d1"><div class="dotrow"><div class="dot"></div><h3 class="dot-t">Keep the structure small and time the events with the CMU academic calendar.</h3></div><div class="dotrow"><div class="dot"></div><h3 class="dot-t">Engage bachelor, master and PhD students.</h3></div><div class="dotrow"><div class="dot"></div><h3 class="dot-t">Connect to the alumni network by engaging through their events.</h3></div><div class="dotrow"><div class="dot"></div><h3 class="dot-t">CMU’s budget runs August to July, but our term is January to December. Adjust the planning accordingly.</h3></div><div class="dotrow"><div class="dot"></div><h3 class="dot-t">Keep a good balance between fun student events and serious events.</h3></div></div>
 <div class="pile">
-<img class="bp pha q0" src="assets/board_dyah.jpg?v=99922b02" alt="Portrait of Dyah Putri" style="left:0px; top:0px; transform:rotate(-6deg)"><img class="bp phb q1" src="assets/board_aditya.jpg?v=7b78a002" alt="Portrait of Aditya Pratama" style="left:152px; top:10px; transform:rotate(4deg)"><img class="bp pha q2" src="assets/board_maulina.jpg?v=69918440" alt="Portrait of Maulina Ghoniya" style="left:306px; top:0px; transform:rotate(-3deg)"><img class="bp phb q3" src="assets/board_nindy.jpg?v=d3f704eb" alt="Portrait of Nindy Aditya" style="left:38px; top:206px; transform:rotate(5deg)"><img class="bp pha q4" src="assets/board_adrian.jpg?v=054adf52" alt="Portrait of Adrian Pratama" style="left:190px; top:196px; transform:rotate(-4deg)"><img class="bp phb q5" src="assets/board_reza.jpg?v=fe839a5c" alt="Portrait of Reza Qorib" style="left:308px; top:210px; transform:rotate(6deg)">
+<img class="bp pha q0" src="assets/board_dyah.jpg?v=354f61e5" alt="Portrait of Dyah Putri" style="left:0px; top:0px; transform:rotate(-6deg)"><img class="bp phb q1" src="assets/board_aditya.jpg?v=c41a2d89" alt="Portrait of Aditya Pratama" style="left:152px; top:10px; transform:rotate(4deg)"><img class="bp pha q2" src="assets/board_maulina.jpg?v=ea531a86" alt="Portrait of Maulina Ghoniya" style="left:306px; top:0px; transform:rotate(-3deg)"><img class="bp phb q3" src="assets/board_nindy.jpg?v=96e097fe" alt="Portrait of Nindy Aditya" style="left:38px; top:206px; transform:rotate(5deg)"><img class="bp pha q4" src="assets/board_adrian.jpg?v=e49d1702" alt="Portrait of Adrian Pratama" style="left:190px; top:196px; transform:rotate(-4deg)"><img class="bp phb q5" src="assets/board_reza.jpg?v=d749be1b" alt="Portrait of Reza Qorib" style="left:308px; top:210px; transform:rotate(6deg)">
 </div>
 </div>
 </section>
@@ -373,12 +380,13 @@
 </section>
 </main>
 <nav id="vw-bar" aria-label="Slides">
+<a id="vw-home" href="https://adityamulyap.github.io/iscmu-2026/" aria-label="Back to the ISCMU website"><span class="l">Back to ISCMU website</span><span class="s">Back</span></a>
 <button id="vw-prev" aria-label="Previous slide">&#8592;</button>
 <span id="vw-count" aria-live="polite"></span>
 <button id="vw-next" aria-label="Next slide">&#8594;</button>
 <button id="vw-all">All slides</button>
 <button id="vw-full">Full screen</button>
-<span id="vw-stamp">Updated 5 Dec 2026, 10:45</span>
+<span id="vw-stamp">Updated 5 Dec 2026, 10:50</span>
 </nav>
 <script>
 (function () {
@@ -453,7 +461,7 @@
   go(start < 0 ? 0 : start);
 
   /* When a newer build is published, an open page loads it. */
-  var mine = '1796485531-b061|5 Dec 2026, 10:45';
+  var mine = '1796485799-0b8e|5 Dec 2026, 10:50';
   setInterval(function () {
     fetch('version.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) {
       if (v.artifact + '|' + v.built !== mine) location.reload();
