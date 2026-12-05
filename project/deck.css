@@ -104,6 +104,9 @@ p { font-size:28px; line-height:1.4; }
 .elect { padding:44px 128px 0; align-items:center; text-align:center; }
 .elect-logo { width:236px; height:236px; object-fit:contain; margin-bottom:10px; }
 .big { font-size:132px; color:#8C2A2B; margin-top:6px; }
+.rt.num { width:132px; justify-content:center; font-size:56px; padding:24px 0; }
+.rd.q { font-size:52px; line-height:1.25; padding:44px 48px; }
+.huge { font-size:288px; line-height:1; letter-spacing:-6px; text-align:center; white-space:nowrap; }
 .pano { position:absolute; left:0; top:560px; width:1920px; height:520px; animation:up 1.4s cubic-bezier(.2,.75,.25,1) .2s both; }
 .run.tight { gap:14px; margin-top:36px; }
 .cn { flex:1; box-sizing:border-box; font-size:31px; line-height:1.35; color:#2B2220; padding:20px 32px; }
