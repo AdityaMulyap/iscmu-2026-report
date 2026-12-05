@@ -99,6 +99,12 @@ p { font-size:28px; line-height:1.4; }
 .rrow { display:flex; border:2px solid #E3D9CB; border-radius:16px; overflow:hidden; background:#FFFFFF; }
 .rt { box-sizing:border-box; width:420px; background:#8C2A2B; color:#FFFFFF; font-family:'ABeeZee', Arial, sans-serif; font-size:36px; line-height:1.3; padding:24px 32px; display:flex; align-items:center; }
 .when { font-size:44px; }
+
+/* Election title slide */
+.elect { padding:44px 128px 0; align-items:center; text-align:center; }
+.elect-logo { width:236px; height:236px; object-fit:contain; margin-bottom:10px; }
+.big { font-size:132px; color:#8C2A2B; margin-top:6px; }
+.pano { position:absolute; left:0; top:560px; width:1920px; height:520px; animation:up 1.4s cubic-bezier(.2,.75,.25,1) .2s both; }
 .rd { flex:1; box-sizing:border-box; font-size:36px; line-height:1.3; color:#2B2220; padding:24px 32px; display:flex; align-items:center; }
 
 /* Board, lessons, recommendations */
