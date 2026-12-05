@@ -108,6 +108,11 @@ p { font-size:28px; line-height:1.4; }
 .rt.num { width:132px; justify-content:center; font-size:56px; padding:24px 0; }
 .rd.q { font-size:52px; line-height:1.25; padding:44px 48px; }
 .hero-text.wide { width:1500px; }
+.huge.two { font-size:168px; line-height:1.06; letter-spacing:-3px; }
+.yr { display:block; font-size:340px; line-height:1; letter-spacing:-8px; }
+.hero-text.slim { width:560px; }
+.photos.nine { width:1040px; }
+.photos.nine .pic { width:336px; height:252px; }
 .huge { font-size:288px; line-height:1; letter-spacing:-6px; text-align:center; white-space:nowrap; }
 .pano { position:absolute; left:0; top:560px; width:1920px; height:520px; animation:up 1.4s cubic-bezier(.2,.75,.25,1) .2s both; }
 .run.tight { gap:14px; margin-top:36px; }

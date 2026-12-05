@@ -386,7 +386,7 @@
 <button id="vw-next" aria-label="Next slide">&#8594;</button>
 <button id="vw-all">All slides</button>
 <button id="vw-full">Full screen</button>
-<span id="vw-stamp">Updated 5 Dec 2026, 10:50</span>
+<span id="vw-stamp">Updated 5 Dec 2026, 10:58</span>
 </nav>
 <script>
 (function () {
@@ -461,7 +461,7 @@
   go(start < 0 ? 0 : start);
 
   /* When a newer build is published, an open page loads it. */
-  var mine = '1796485799-0b8e|5 Dec 2026, 10:50';
+  var mine = '1796486281-9203|5 Dec 2026, 10:58';
   setInterval(function () {
     fetch('version.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) {
       if (v.artifact + '|' + v.built !== mine) location.reload();
