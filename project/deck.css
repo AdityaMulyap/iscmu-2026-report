@@ -94,6 +94,13 @@ p { font-size:28px; line-height:1.4; }
 .pl { box-sizing:border-box; width:380px; background:#8C2A2B; color:#FFFFFF; font-family:'ABeeZee', Arial, sans-serif; font-size:26px; line-height:1.3; padding:16px 20px; display:flex; align-items:center; }
 .pd { flex:1; box-sizing:border-box; font-size:26px; line-height:1.3; color:#2B2220; padding:16px 20px; display:flex; align-items:center; }
 
+/* Rundown of the day */
+.run { display:flex; flex-direction:column; gap:16px; margin-top:48px; }
+.rrow { display:flex; border:2px solid #E3D9CB; border-radius:16px; overflow:hidden; background:#FFFFFF; }
+.rt { box-sizing:border-box; width:420px; background:#8C2A2B; color:#FFFFFF; font-family:'ABeeZee', Arial, sans-serif; font-size:36px; line-height:1.3; padding:24px 32px; display:flex; align-items:center; }
+.when { font-size:44px; }
+.rd { flex:1; box-sizing:border-box; font-size:36px; line-height:1.3; color:#2B2220; padding:24px 32px; display:flex; align-items:center; }
+
 /* Board, lessons, recommendations */
 .people { display:flex; gap:48px; margin-top:120px; }
 .group { display:flex; flex-direction:column; gap:14px; }
